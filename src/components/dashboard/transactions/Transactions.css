@@ -1,0 +1,111 @@
+#transactions {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+}
+
+.transaction {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  margin-bottom: 30px;
+  padding: 20px;
+}
+
+.transaction h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.transaction p {
+  margin: 4px 0;
+  color: #555;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.transaction-item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 150px;
+  color: #333;
+}
+
+.transaction-item p {
+  flex: 1;
+  margin: 0;
+  color: #666;
+}
+
+.transaction-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+}
+
+/* Podsumowanie transakcji */
+.transaction > h3, .transaction > p {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* Linia oddzielająca */
+.transaction hr {
+  margin-top: 20px;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transaction-item h3 {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .transaction-item img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  #transactions {
+    padding: 10px;
+  }
+
+  .transaction {
+    padding: 15px;
+  }
+
+  .transaction h2 {
+    font-size: 1.3rem;
+  }
+
+  .transaction-item p {
+    font-size: 0.9rem;
+  }
+}

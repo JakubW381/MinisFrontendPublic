@@ -1,0 +1,148 @@
+.register-page * {
+    box-sizing: border-box;
+}
+
+
+.register-page {
+    background-image: url('/public/about.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    font-size: 16px;
+}
+
+
+.register-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.register-page .torch-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+    z-index: 1;
+    mask-image: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), transparent 0%, black 100%);
+    -webkit-mask-image: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), transparent 0%, black 100%);
+}
+
+.register-container {
+    position: relative;
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(33, 33, 33, 0.8);
+    backdrop-filter: blur(8px);
+    color: #D1C6B1;
+    z-index: 1;
+}
+
+h2 {
+    font-size: 2rem;
+    color: #D1C6B1;
+    margin-bottom: 2rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+label {
+    font-size: 1.1rem;
+    color: #D1C6B1;
+    margin: 0.5rem 0;
+    text-align: left;
+}
+
+input {
+    background-color: #333333;
+    border: 1px solid #444444;
+    color: #D1C6B1;
+    padding: 0.8rem;
+    margin: 0.8rem 0;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #D1C6B1;
+    background-color: #555555;
+}
+
+.button {
+    background-color: #D1C6B1;
+    color: #333333;
+    padding: 1rem;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+.button:hover {
+    background-color: #C1B28F;
+}
+
+.button:active {
+    background-color: #B19A76;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .register-page .torch-overlay {
+        display: none;
+    }
+
+    .register-container {
+        padding: 1.5rem;
+        width: 90%;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    input {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+        width: 80%;
+    }
+
+    .button {
+        font-size: 1rem;
+        padding: 0.9rem;
+    }
+}

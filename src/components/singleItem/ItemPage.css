@@ -1,0 +1,134 @@
+.item-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background-color: #0e0e0e;
+  color: #f0f0f0;
+  font-family: 'Cinzel', serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  box-sizing: border-box;
+  gap: 2rem;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+}
+
+
+/* Swiper z lewej */
+.dark-swiper {
+  flex: 1 1 500px;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #5b1b1b;
+  background-color: #1a1a1a;
+  box-shadow: 0 0 15px #5b1b1b;
+  min-width: 300px;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Szczegóły z prawej */
+.item-details {
+  flex: 1 1 400px;
+  max-width: 600px;
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #5b1b1b;
+  box-shadow: 0 0 10px #5b1b1b;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 300px;
+}
+
+.item-details h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.description {
+  font-style: italic;
+  color: #bbb;
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.8rem;
+  color: #e74c3c;
+  margin-bottom: 1rem;
+}
+
+.sold {
+  color: #8b0000;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.available {
+  color: #27ae60;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.add-to-cart,
+.remove-from-cart {
+  background-color: #5b1b1b;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  margin-top: 1rem;
+  align-self: center;
+  min-width: 200px;
+}
+
+.add-to-cart:hover,
+.remove-from-cart:hover {
+  background-color: #7f1d1d;
+}
+
+.fade-in {
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 900px) {
+  .item-page {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dark-swiper,
+  .item-details {
+    max-width: 300px;
+    max-height: 300px;
+  }
+  .carousel-img{
+    max-width: 300px;
+    max-height: 300px;
+  }
+
+  .item-details {
+    margin-top: 1.5rem;
+  }
+}

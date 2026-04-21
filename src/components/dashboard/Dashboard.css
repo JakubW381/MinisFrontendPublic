@@ -1,0 +1,71 @@
+.dash-body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* Lewy panel z przyciskami */
+.menu-pannel {
+    width: 220px;
+    background-color: #111;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-right: 2px solid #333;
+}
+
+/* Styl przycisków */
+.menu-pannel button {
+    background-color: #222;
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.menu-pannel button:hover {
+    background-color: #333;
+    transform: translateX(3px);
+}
+
+/* Prawa część — Outlet */
+.dash-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 768px) {
+    .dash-body {
+        flex-direction: column;
+    }
+
+    .menu-pannel {
+        width: 100%;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 2px solid #333;
+        overflow-x: auto;
+    }
+
+    .menu-pannel button {
+        flex: 1;
+        text-align: center;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .menu-pannel button:hover {
+        transform: translateY(2px); /* Drobna zmiana efektu w poziomie */
+    }
+
+    .dash-content {
+        padding: 1rem;
+    }
+}

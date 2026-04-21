@@ -1,0 +1,152 @@
+.login-page * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.login-page {
+    position: relative;
+    background-image: url('/public/about.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 16px;
+    overflow: hidden;
+}
+
+.login-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.login-page .torch-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+    z-index: 1;
+    mask-image: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), transparent 0%, black 100%);
+    -webkit-mask-image: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), transparent 0%, black 100%);
+}
+
+.login-page .login-container {
+    position: relative;
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(33, 33, 33, 0.8);
+    backdrop-filter: blur(8px);
+    color: #D1C6B1;
+    z-index: 2;
+}
+
+.login-page .login-container h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.login-page .login-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.login-page .login-container label {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    text-align: left;
+}
+
+.login-page .login-container input {
+    background-color: #333333;
+    border: 1px solid #444444;
+    color: #D1C6B1;
+    padding: 0.8rem;
+    margin: 0.8rem 0;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.login-page .login-container input:focus {
+    outline: none;
+    border-color: #D1C6B1;
+    background-color: #555555;
+}
+
+.login-page .login-container .button {
+    background-color: #D1C6B1;
+    color: #333333;
+    padding: 1rem;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+.login-page .login-container .button:hover {
+    background-color: #C1B28F;
+}
+
+.login-page .login-container .button:active {
+    background-color: #B19A76;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+    .torch-overlay {
+        background: radial-gradient(
+            circle at var(--x) var(--y),
+            transparent 200px,
+            rgba(0, 0, 0, 0.9) 400px
+        );
+    }
+}@media (max-width: 768px) {
+    .login-page .torch-overlay {
+        display: none; 
+    }
+}
+@media (max-width: 600px) {
+    .login-page .login-container {
+        padding: 1.5rem;
+        width: 90%;
+    }
+
+    .login-page .login-container h2 {
+        font-size: 1.8rem;
+    }
+
+    .login-page .login-container input {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+        width: 80%;
+    }
+
+    .login-page .login-container .button {
+        font-size: 1rem;
+        padding: 0.9rem;
+    }
+}
